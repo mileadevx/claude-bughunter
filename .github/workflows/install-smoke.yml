@@ -25,7 +25,7 @@ permissions:
 jobs:
   shell-lint:
     name: shellcheck + parse (bash)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - name: shellcheck (installers only — never the .ps1 files)
@@ -38,7 +38,7 @@ jobs:
 
   smoke:
     name: dry-run install into temp HOME
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - name: default install lands skills; flags behave; uninstall cleans
